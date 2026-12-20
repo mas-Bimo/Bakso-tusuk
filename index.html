@@ -1,134 +1,117 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang='id'>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
 <title>Pesan Bakso Tusuk</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#fff7ed;color:#222;padding-bottom:90px}
-header{background:#c2410c;color:#fff;padding:16px;position:sticky;top:0;z-index:5}
-header h1{font-size:20px}
-header p{font-size:13px;opacity:.9}
-.menu{padding:12px;display:grid;gap:10px}
-.item{background:#fff;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 3px #0002}
-.item b{display:block}
-.item small{color:#666}
+body{background:#fff4e6;color:#2b2b2b;padding-bottom:100px}
+.hero{background:linear-gradient(135deg,#c2410c,#f97316);color:#fff;padding:28px 18px 34px;text-align:center;border-radius:0 0 28px 28px}
+.hero h1{font-size:26px}
+.hero p{margin-top:6px;font-size:14px}
+.judul{padding:18px 16px 4px;font-weight:700;font-size:16px;color:#9a3412}
+.menu{padding:8px 14px;display:grid;gap:12px}
+.item{background:#fff;border-radius:16px;padding:12px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.ico{width:56px;height:56px;border-radius:14px;background:#ffedd5;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+.info{flex:1}
+.info b{display:block;font-size:16px}
+.info small{color:#777}
+.harga{color:#c2410c;font-weight:700;margin-top:2px}
 .qty{display:flex;align-items:center;gap:10px}
-.qty button{width:34px;height:34px;border:0;border-radius:50%;background:#c2410c;color:#fff;font-size:20px}
-.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px;box-shadow:0 -2px 8px #0003}
-.bar button{width:100%;padding:14px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-size:16px;font-weight:700}
-.modal{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:flex-end}
-.modal.show{display:flex}
-.sheet{background:#fff;width:100%;max-height:90vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+.qty button{width:36px;height:36px;border:0;border-radius:50%;background:#ea580c;color:#fff;font-size:22px;font-weight:700}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px;background:#fff;box-shadow:0 -3px 12px rgba(0,0,0,.15)}
+.bar button,.kirim{width:100%;padding:15px;border:0;border-radius:14px;background:#16a34a;color:#fff;font-size:17px;font-weight:700}
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:9;align-items:flex-end}
+.modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px}
 .sheet h2{margin-bottom:10px}
-.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee}
-input,textarea,select{width:100%;padding:10px;margin-top:8px;border:1px solid #ccc;border-radius:8px;font-size:15px}
-.total{font-weight:700;font-size:18px;margin:12px 0}
-.close{background:#eee;color:#222;margin-top:8px}
+.baris{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}
+.total{font-weight:700;font-size:19px;margin:12px 0}
+input,textarea,select{width:100%;padding:12px;margin-top:8px;border:1px solid #ccc;border-radius:10px;font-size:16px}
+.kembali{width:100%;padding:13px;border:0;border-radius:14px;background:#eee;font-size:16px;margin-top:8px}
 </style>
 </head>
 <body>
-<header>
-<h1 id="nama"></h1>
-<p id="alamat"></p>
-</header>
-<div class="menu" id="menu"></div>
-<div class="bar"><button onclick="bukaKeranjang()" id="btnKeranjang">Lihat Keranjang</button></div>
-
-<div class="modal" id="modal">
-<div class="sheet">
-<h2>Pesanan Kamu</h2>
-<div id="daftar"></div>
-<div class="total" id="total"></div>
-<input id="namaPelanggan" placeholder="Nama kamu">
-<textarea id="catatan" rows="2" placeholder="Catatan, misalnya: tidak pedas"></textarea>
-<select id="bayar">
-<option>Bayar di kasir (tunai)</option>
-<option>Bayar di kasir (QRIS)</option>
+<div class='hero'>
+<h1 id='nama'></h1>
+<p>Pilih menu, tekan kirim, pesanan langsung masuk ke WhatsApp kami</p>
+</div>
+<div class='judul'>Menu hari ini</div>
+<div class='menu' id='menu'></div>
+<div class='bar'><button onclick='buka()' id='tombol'>Pilih menu dulu</button></div>
+<div class='modal' id='modal'>
+<div class='sheet'>
+<h2>Pesanan kamu</h2>
+<div id='daftar'></div>
+<div class='total' id='total'></div>
+<input id='pembeli' placeholder='Nama kamu'>
+<select id='cara'>
+<option>Makan di sini</option>
+<option>Bawa pulang</option>
+</select>
+<select id='bayar'>
+<option>Bayar tunai</option>
+<option>Bayar QRIS</option>
 <option>Transfer</option>
 </select>
-<button onclick="kirim()" style="width:100%;padding:14px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-size:16px;font-weight:700;margin-top:12px">Kirim Pesanan ke WhatsApp</button>
-<button onclick="tutup()" class="close" style="width:100%;padding:12px;border:0;border-radius:10px">Kembali</button>
+<textarea id='catatan' rows='2' placeholder='Catatan, misalnya: tanpa saus'></textarea>
+<button class='kirim' style='margin-top:14px' onclick='kirim()'>Kirim pesanan ke WhatsApp</button>
+<button class='kembali' onclick='tutup()'>Kembali</button>
 </div>
 </div>
-
 <script>
-// ===== PENGATURAN: GANTI DI SINI =====
-const NAMA_WARUNG = "Bakso Tusuk Mas Bimo";
-const NOMOR_WA = "62882019432830"; // awali 62, tanpa + dan tanpa 0
-const MENU = [
- {id:1, nama:"Bakso Tusuk krikil 3 biji", harga:1000, ket:"Per tusuk"},
- {id:2, nama:"Bakso Tusuk mercon", harga:1000, ket:"Per tusuk"},
- {id:3, nama:"Bakso Tusuk telur ayam", harga:1000, ket:"Per tusuk"},
- {id:4, nama:"Tahu Bakso", harga:500, ket:"Per tusuk"},
- {id:5, nama:"Bakso Tusuk ayam cincang", harga:1000, ket:"Per tusuk"}
- {id:6, nama:"Bakso tusuk telur puyuh Besar", harga:2000 ket:"per tusuk"}
-// =====================================
-
-const params = new URLSearchParams(location.search);
-const meja = params.get("meja") || "-";
-const keranjang = {};
-document.getElementById("nama").textContent = NAMA_WARUNG;
-document.getElementById("meja").textContent = "Meja " + meja;
-
-const rp = n => "Rp" + n.toLocaleString("id-ID");
-
-function gambarMenu(){
- document.getElementById("menu").innerHTML = MENU.map(m => `
- <div class="item">
- <div><b>${m.nama}</b><small>${m.ket} - ${rp(m.harga)}</small></div>
- <div class="qty">
- <button onclick="ubah(${m.id},-1)">-</button>
- <span id="q${m.id}">0</span>
- <button onclick="ubah(${m.id},1)">+</button>
- </div>
- </div>`).join("");
+var NAMA='Bakso Tusuk Mas Bimo';
+var WA='62882019432830';
+var MENU=[
+{id:1,ico:'🍡',nama:'Bakso Kelereng',ket:'3 biji',harga:1000},
+{id:2,ico:'🍢',nama:'Bakso Isi Ayam',ket:'Per tusuk',harga:1000},
+{id:3,ico:'🥚',nama:'Bakso Isi Telur',ket:'Per tusuk',harga:1000},
+{id:4,ico:'🌶️',nama:'Bakso Isi Mercon',ket:'Per tusuk',harga:1000},
+{id:5,ico:'🐣',nama:'Bakso Isi Telur Puyuh',ket:'Per tusuk',harga:2000},
+{id:6,ico:'🍥',nama:'Tahu Bakso',ket:'Per tusuk',harga:500}
+];
+var cart={};
+var NL=String.fromCharCode(10);
+document.getElementById('nama').textContent=NAMA;
+function rp(n){return 'Rp'+n.toLocaleString('id-ID')}
+function hitung(){var j=0,t=0;MENU.forEach(function(m){var q=cart[m.id]||0;j+=q;t+=q*m.harga});return {j:j,t:t}}
+function gambar(){
+document.getElementById('menu').innerHTML=MENU.map(function(m){
+return `<div class='item'><div class='ico'>${m.ico}</div><div class='info'><b>${m.nama}</b><small>${m.ket}</small><div class='harga'>${rp(m.harga)}</div></div><div class='qty'><button onclick='ubah(${m.id},-1)'>-</button><span id='q${m.id}'>0</span><button onclick='ubah(${m.id},1)'>+</button></div></div>`;
+}).join('');
 }
-
-function ubah(id, d){
- keranjang[id] = Math.max(0, (keranjang[id]||0) + d);
- document.getElementById("q"+id).textContent = keranjang[id];
- perbarui();
+function ubah(id,d){
+cart[id]=Math.max(0,(cart[id]||0)+d);
+document.getElementById('q'+id).textContent=cart[id];
+var h=hitung();
+document.getElementById('tombol').textContent=h.j?'Lihat pesanan ('+h.j+') - '+rp(h.t):'Pilih menu dulu';
 }
-
-function hitung(){
- let jumlah = 0, total = 0;
- MENU.forEach(m => { const q = keranjang[m.id]||0; jumlah += q; total += q*m.harga; });
- return {jumlah, total};
+function buka(){
+var h=hitung();
+if(!h.j){alert('Pilih menu dulu ya');return}
+document.getElementById('daftar').innerHTML=MENU.filter(function(m){return cart[m.id]}).map(function(m){
+return `<div class='baris'><span>${cart[m.id]} x ${m.nama}</span><span>${rp(cart[m.id]*m.harga)}</span></div>`;
+}).join('');
+document.getElementById('total').textContent='Total: '+rp(h.t);
+document.getElementById('modal').classList.add('on');
 }
-
-function perbarui(){
- const {jumlah, total} = hitung();
- document.getElementById("btnKeranjang").textContent =
- jumlah ? `Lihat Keranjang (${jumlah}) - ${rp(total)}` : "Lihat Keranjang";
-}
-
-function bukaKeranjang(){
- const {jumlah, total} = hitung();
- if(!jumlah){ alert("Keranjang masih kosong"); return; }
- document.getElementById("daftar").innerHTML = MENU
- .filter(m => keranjang[m.id])
- .map(m => `<div class="row"><span>${keranjang[m.id]} x ${m.nama}</span><span>${rp(keranjang[m.id]*m.harga)}</span></div>`).join("");
- document.getElementById("total").textContent = "Total: " + rp(total);
- document.getElementById("modal").classList.add("show");
-}
-
-function tutup(){ document.getElementById("modal").classList.remove("show"); }
-
+function tutup(){document.getElementById('modal').classList.remove('on')}
 function kirim(){
- const nama = document.getElementById("namaPelanggan").value.trim();
- if(!nama){ alert("Isi nama dulu ya"); return; }
- const {total} = hitung();
- const baris = MENU.filter(m => keranjang[m.id])
- .map(m => `- ${keranjang[m.id]} x ${m.nama} (${rp(keranjang[m.id]*m.harga)})`).join("\n");
- const catatan = document.getElementById("catatan").value.trim();
- const bayar = document.getElementById("bayar").value;
- const pesan = `*PESANAN BARU*\nMeja: ${meja}\nNama: ${nama}\n\n${baris}\n\n*Total: ${rp(total)}*\nPembayaran: ${bayar}` + (catatan ? `\nCatatan: ${catatan}` : "");
- window.location.href = "https://wa.me/" + NOMOR_WA + "?text=" + encodeURIComponent(pesan);
+var nama=document.getElementById('pembeli').value.trim();
+if(!nama){alert('Isi nama dulu ya');return}
+var h=hitung();
+var L=['*PESANAN BARU*','Nama: '+nama,'Pesan: '+document.getElementById('cara').value,''];
+MENU.forEach(function(m){if(cart[m.id]){L.push('- '+cart[m.id]+' x '+m.nama+' ('+rp(cart[m.id]*m.harga)+')')}});
+L.push('');
+L.push('*Total: '+rp(h.t)+'*');
+L.push('Pembayaran: '+document.getElementById('bayar').value);
+var c=document.getElementById('catatan').value.trim();
+if(c){L.push('Catatan: '+c)}
+window.location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(L.join(NL));
 }
-
-gambarMenu();
+gambar();
 </script>
 </body>
 </html>
